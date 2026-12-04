@@ -1,9 +1,13 @@
 name: TPAY Trading Bot
 
+concurrency:
+  group: tpay-bot
+  cancel-in-progress: true
+
 on:
   schedule:
     # Запуск в 15:00 UTC (в 22:00 по Новосибирску). 
-    # Бот проснется, начнет ждать и купит ровно в 03:47 по НСК.
+    # Бот проснется, начнет ждать и купит ровно в 03:49:55 по НСК.
     - cron: '0 15 * * *'
   workflow_dispatch: # Кнопка для ручного теста
 
